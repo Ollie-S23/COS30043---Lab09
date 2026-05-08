@@ -10,5 +10,5 @@
      {"code":"ACC10007", "desc":"Financial Information for Decision Making", "cp":"12.5", "type":"Systems Analysis"},
      {"code":"INF20003", "desc":"Requirements Analysis and Modelling", "cp":"12.5", "type":"Systems Analysis"},
      {"code":"ACC20014", "desc":"Management Decision Making", "cp":"12.5", "type":"Systems Analysis"},
-     {"code":"INF30001", "desc":"Systems Acquisition & Implementation Management", "cp":"12.5", "type":"Systems Analysis"}
+     {"code":"INF30001", "desc":"Systems Acquisition & Implementation Management", "cp":"10", "type":"Systems Analysis"}
 	 ]

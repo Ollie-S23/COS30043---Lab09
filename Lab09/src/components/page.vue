@@ -1,8 +1,19 @@
 <template>
     <div class="container">
         <h1 class="col-12 d-flex justify-content-center">Lab 09. Pagination</h1>
-        <div class="input-group mb-3">
-            <input type="text" class="form-control" placeholder="Search by code, description, CP, or type..." v-model="query">
+        <div class="row g-2 mb-3">
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Search by Code..." v-model="searchCode">
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Search by Description..." v-model="searchDesc">
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Search by CP..." v-model="searchCp">
+            </div>
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Search by Type..." v-model="searchType">
+            </div>
         </div>
         <div class="mb-3">
             <label for="rowsSelect" class="form-label me-2">Number of rows:</label>
@@ -67,7 +78,10 @@ export default {
     data() {
         return {
             units: [],
-            query: '',
+            searchCode: '',
+            searchDesc: '',
+            searchCp: '',
+            searchType: '',
             rowsPerPage: 5,
             currentPage: 1
         };
@@ -84,12 +98,11 @@ export default {
     },
     computed: {
         filteredUnits() {
-            const q = this.query.toLowerCase();
             return this.units.filter(unit =>
-                unit.code.toLowerCase().includes(q) ||
-                unit.desc.toLowerCase().includes(q) ||
-                unit.cp.toString().includes(q) ||
-                unit.type.toLowerCase().includes(q)
+                unit.code.toLowerCase().includes(this.searchCode.toLowerCase()) &&
+                unit.desc.toLowerCase().includes(this.searchDesc.toLowerCase()) &&
+                unit.cp.toString().includes(this.searchCp) &&
+                unit.type.toLowerCase().includes(this.searchType.toLowerCase())
             );
         },
         pageCount() {
@@ -104,9 +117,10 @@ export default {
         }
     },
     watch: {
-        query() {
-            this.currentPage = 1;
-        },
+        searchCode() { this.currentPage = 1; },
+        searchDesc() { this.currentPage = 1; },
+        searchCp() { this.currentPage = 1; },
+        searchType() { this.currentPage = 1; },
         rowsPerPage() {
             this.currentPage = 1;
         }
